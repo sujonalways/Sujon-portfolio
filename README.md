@@ -1,44 +1,57 @@
-# Md. Sujon Uddin — Portfolio
+# Md. Sujon Uddin | Frontend Web Developer Portfolio
 
-A responsive React + Tailwind CSS portfolio starter with a dark navy/blue visual system, reusable sections, subtle reveal and tilt effects, and an accessible certificate lightbox.
+My personal portfolio website, built with React. It shows who I am, what I'm learning, and the projects I've built so far.
 
-## Run locally
+**Live site:** [sujonalways.github.io/Sujon-portfolio](https://sujonalways.github.io/Sujon-portfolio/)
+
+## About me
+
+I'm a BA student from Bangladesh and I'm training to become a frontend developer. I completed the NSDA Web Design & Development training and passed the Level 3 Competency Assessment. Right now I'm learning full stack development with Laravel at Creative IT Institute, Chattogram.
+
+My goal is to start my career as a frontend developer, grow into full stack, and one day work with international teams.
+
+## Projects shown in the portfolio
+
+| Project | What it is | Stack | Links |
+|---|---|---|---|
+| **Ecobazar** | A responsive e-commerce website where users can browse products, manage a wishlist and add items to a cart | JavaScript, Bootstrap, jQuery | [Live](https://sujonalways.github.io/JavaScript-project-Ecobazar/) · [Code](https://github.com/sujonalways/JavaScript-project-Ecobazar) |
+| **Ashikur** | A responsive personal portfolio website for showing frontend skills and projects | HTML, CSS, Bootstrap | [Live](https://sujonalways.github.io/Ashikur-project/index.html) · [Code](https://github.com/sujonalways/Ashikur-project) |
+
+More projects will be added as I build them.
+
+## Built with
+
+- React
+- Vite
+- GitHub Actions and GitHub Pages for deployment
+
+## Run it locally
+
+You need Node.js installed.
 
 ```bash
+git clone https://github.com/sujonalways/Sujon-portfolio.git
+cd Sujon-portfolio
 npm install
 npm run dev
 ```
 
-For a production build:
+Then open the local link that Vite shows in the terminal.
+
+To make a production build:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Personalize before publishing
+## Deployment
 
-Edit `src/App.jsx`:
+Every push to the `main` branch runs a GitHub Actions workflow. It builds the project with Vite and publishes the `dist` folder to GitHub Pages, so I don't have to deploy by hand.
 
-- `profile`: email and social profile URLs.
-- `projects`: replace the three sample cards with real project names, descriptions, technology lists, screenshots, and URLs.
-- BA institution and training status: update the education card text.
-- Certificate number, issue date, and training institute: replace the editable placeholders only with verified details.
+## Contact
 
-## Add your images
+- GitHub: [@sujonalways](https://github.com/sujonalways)
+- LinkedIn:[@sujonalways](https://www.linkedin.com/in/sujonalways/)
+- Email: sujonalways01@gmail.com
 
-- NSDA certificate: put your real image at `public/images/nsda-certificate.jpg`.
-- Profile photo: add your portrait at `public/images/profile.jpg`, then replace the hero placeholder in `src/App.jsx` with an `<img src="/images/profile.jpg" ... />` element.
-- Project thumbnails: add images under `public/images/` and set each project's `image` value to its public URL, for example `/images/project-one.jpg`.
-
-The certificate uses `object-fit: contain` and keeps its natural proportions. Clicking the preview opens a full-screen viewer. The viewer supports Escape, clicking the dark area outside the image, zoom buttons, keyboard `+` / `-`, and double-click zoom.
-
-## Contact form
-
-The form currently prepares an email using `mailto:`. It does not submit to a server. Set `profile.email` to your real address. For a production form without opening the visitor's email app, connect a backend or form service.
-
-## Notes
-
-- Project cards are intentionally placeholders; no project names, achievements, certificate IDs, or dates have been fabricated.
-- The profile portrait and NSDA certificate are not generated or fabricated.
-- Confirm all training and education details before publishing.
+Thanks for visiting my portfolio!
