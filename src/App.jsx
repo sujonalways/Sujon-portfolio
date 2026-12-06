@@ -206,7 +206,7 @@ function App() {
             <div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/>
             <div className="profile-frame">
               {/* Replace this visual placeholder with your portrait: /images/profile.jpg */}
-              <div className="profile-placeholder"><img className="z-10" src="/public/images/profile.jpg" alt="" /></div>
+              <div className="profile-placeholder"><img className="z-10" src="images/profile.jpg" alt="" /></div>
             </div>
             <div className="floating-badge badge-top"><span className="badge-icon"><Code2 size={16}/></span><span><b>Frontend</b><small>Developer</small></span></div>
             <div className="floating-badge badge-bottom"><span className="badge-icon violet"><Sparkles size={16}/></span><span><b>JavaScript</b><small>Developer</small></span></div>
