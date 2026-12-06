@@ -18,8 +18,8 @@ const profile = {
 };
 
 const projects = [
-  { title: "Ecobazar", description: "EcoBazar is a responsive e-commerce website where users can browse products, manage wishlists, and add items to their shopping cart.", stack: [ "JavaScript", "Bootstrap","jQuery"], image: "../public/images/1.jpeg", live: "https://sujonalways.github.io/JavaScript-project-Ecobazar/", code: "https://github.com/sujonalways/JavaScript-project-Ecobazar.git" },
-  { title: "Ashikur", description: "Ashikur is a responsive personal portfolio website showcasing my frontend development skills, projects, and professional journey.", stack: ["HTML", "CSS", "Bootstrap"], image: "../public/images/2.png", live: "https://sujonalways.github.io/Ashikur-project/index.html", code: "https://github.com/sujonalways/Ashikur-project.git" },
+  { title: "Ecobazar", description: "EcoBazar is a responsive e-commerce website where users can browse products, manage wishlists, and add items to their shopping cart.", stack: [ "JavaScript", "Bootstrap","jQuery"], image: "images/1.jpeg", live: "https://sujonalways.github.io/JavaScript-project-Ecobazar/", code: "https://github.com/sujonalways/JavaScript-project-Ecobazar.git" },
+  { title: "Ashikur", description: "Ashikur is a responsive personal portfolio website showcasing my frontend development skills, projects, and professional journey.", stack: ["HTML", "CSS", "Bootstrap"], image: "images/2.png", live: "https://sujonalways.github.io/Ashikur-project/index.html", code: "https://github.com/sujonalways/Ashikur-project.git" },
   { title: "Project Three", description: "Showcase a practical experiment, learning project, or client project when available.", stack: ["PHP", "MySQL"], image: "", live: "", code: "" },
 ];
 
@@ -40,7 +40,7 @@ const services = [
 const certificates = [
   {
     id: "nsda-web-design-level-3",
-    image: "/images/nsda-certificate.jpg",
+    image: "images/nsda-certificate.jpg",
     imageAlt: "Original National Skills Certificate for Web Design and Development for Freelancing, Level 3",
     name: "National Skills Certificate",
     title: "Web Design and Development for Freelancing",
