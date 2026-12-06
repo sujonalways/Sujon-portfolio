@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowDown, ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, Award,
-  BriefcaseBusiness, Check, Code2, Database, Download, ExternalLink, Facebook,
+  BriefcaseBusiness, Check, Code2, Copy, Database, Download, ExternalLink, Facebook,
   Github, GraduationCap, Globe2, Layers3, Lightbulb, Linkedin, Mail, Menu,
   Monitor, Palette, Smartphone, Sparkles, Wrench, X, ZoomIn, ZoomOut
 } from "lucide-react";
@@ -11,6 +11,7 @@ const profile = {
   name: "Md. Sujon Uddin",
   role: "Frontend Web Developer",
   email: "sujonalways01@gmail.com", // Replace with your real email.
+  whatsapp: "8801333189745", // Replace with your WhatsApp number (Bangladesh: 8801XXXXXXXXX, no + or leading 0).
   location: "Bangladesh",
   github: "https://github.com/sujonalways",
   linkedin: "https://www.linkedin.com/in/sujonalways",
@@ -131,6 +132,8 @@ function App() {
   const [zoom, setZoom] = useState(1);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [formMessage, setFormMessage] = useState("");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const copyTimerRef = useRef(null);
   const [unavailableCertificates, setUnavailableCertificates] = useState([]);
 
   const navItems = ["Home", "About", "Skills", "Projects", "Services", "Contact"];
@@ -154,6 +157,39 @@ function App() {
       window.removeEventListener("keydown", onKey);
     };
   }, [lightboxOpen]);
+
+  useEffect(() => {
+    return () => clearTimeout(copyTimerRef.current);
+  }, []);
+
+  const copyEmail = async () => {
+    const showCopiedMessage = () => {
+      setCopiedEmail(true);
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedEmail(false), 2000);
+    };
+
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      showCopiedMessage();
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = profile.email;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showCopiedMessage();
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+  };
+
+  const whatsappUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent("Hi Sujon, I saw your portfolio and want to talk.")}`;
 
   const openCertificate = (certificate) => {
     setActiveCertificate(certificate);
@@ -371,7 +407,13 @@ function App() {
         <div className="contact-grid">
           <Reveal><div className="contact-info glass-card">
             <span className="card-kicker">Contact Information</span><h3>Let's start a conversation.</h3><p>I'm interested in learning, collaborating, and exploring practical web development opportunities.</p>
-            <a className="contact-detail" href={`mailto:${profile.email}`}><span className="contact-icon"><Mail size={18}/></span><span><small>Email address</small><b>{profile.email}</b></span><ArrowUpRight size={16}/></a>
+            <div className="contact-detail">
+              <span className="contact-icon"><Mail size={18}/></span>
+              <span><small>Email address</small><b>{profile.email}</b></span>
+              <button type="button" className={`copy-email-button ${copiedEmail ? "is-copied" : ""}`} onClick={copyEmail} aria-label="Copy email address">
+                {copiedEmail ? <><Check size={14}/> Copied!</> : <Copy size={15}/>}
+              </button>
+            </div>
             <div className="contact-detail"><span className="contact-icon"><Globe2 size={18}/></span><span><small>Location</small><b>{profile.location}</b></span></div>
             <div className="contact-social"><span>Connect with me</span><SocialLinks compact/></div>
           </div></Reveal>
@@ -391,6 +433,18 @@ function App() {
       <div className="footer-main"><a className="brand" href="#home" onClick={(e) => {e.preventDefault();scrollTo("home");}}><span className="brand-mark ">S<span></span></span><span>Sujon Uddin</span></a><p>Building thoughtful, responsive, and user-friendly web experiences.</p><SocialLinks compact/></div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} Md. Sujon Uddin. All rights reserved.</span><button onClick={() => scrollTo("home")}>Back to top <ArrowUp size={15}/></button></div>
     </footer>
+
+    <a
+      className="whatsapp-float"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Sujon on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.83-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+      </svg>
+    </a>
 
     {lightboxOpen && activeCertificate && <div className="lightbox professional-certificate-lightbox" role="dialog" aria-modal="true" aria-label={`${activeCertificate.name} image viewer`} onMouseDown={(e) => { if (e.target === e.currentTarget) closeLightbox(); }}>
       <div className="lightbox-toolbar"><span><Award size={17}/> {activeCertificate.name}</span><div className="zoom-controls">
